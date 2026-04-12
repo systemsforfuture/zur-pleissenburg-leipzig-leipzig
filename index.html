@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Zur Pleißenburg / Leipzig — Leipzig</title>
+<meta name="description" content="Zur Pleißenburg / Leipzig in Leipzig — Saisonale Karte, handverlesene Zutaten und ein Team, das Gastfreundschaft lebt. Reservieren Sie Ihren Tisch in Leipzig.">
+<meta property="og:title" content="Zur Pleißenburg / Leipzig | Leipzig">
+<meta property="og:image" content="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&h=1000&fit=crop&q=80">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%231A1510'/><circle cx='16' cy='16' r='5' fill='%23C47D3F'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  SYSTEMS v4 — RESTAURANT
+  Warm Dark · Organic · Serif Elegance
+  Ref: awwwards.com/websites/hotel-restaurant
+  Palette: Dark Espresso + Warm Copper + Olive
+*/
+
+:root {
+  --primary: #1A1510;
+  --accent: #C47D3F;
+  --accent-hover: #A8652B;
+  --olive: #6B7B4C;
+  --white: #FAF8F5;
+  --bg: #1A1510;
+  --bg-alt: #211C15;
+  --bg-card: #262016;
+  --border: #332A1F;
+  --text: #B5A898;
+  --text-muted: #7A6E60;
+  --text-faint: #4D4338;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', -apple-system, sans-serif;
+  --radius: 8px;
+  --radius-btn: 6px;
+  --shadow-lg: 0 4px 8px rgba(0,0,0,0.3), 0 12px 24px rgba(0,0,0,0.5);
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+button{border:none;background:none;cursor:pointer;font:inherit}
+::selection{background:rgba(196,125,63,0.25)}
+
+.container{max-width:1400px;margin:0 auto;padding-inline:clamp(20px,4vw,52px)}
+section{padding-block:clamp(80px,10vw,200px)}
+
+/* Typography — Serif display + Sans body */
+.t-hero{font-family:var(--serif);font-size:clamp(40px,3rem+5vw,100px);font-weight:300;line-height:1.0;letter-spacing:-0.02em;font-style:italic}
+.t-section{font-family:var(--serif);font-size:clamp(28px,12px+4vw,64px);font-weight:400;line-height:1.1;letter-spacing:-0.02em}
+.t-sub{font-family:var(--serif);font-size:clamp(20px,14px+1.5vw,36px);font-weight:400;line-height:1.2;font-style:italic}
+.t-body-lg{font-family:var(--sans);font-size:clamp(16px,14px+0.5vw,19px);font-weight:400;line-height:1.7;color:var(--text)}
+.t-body{font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.65;color:var(--text)}
+.t-label{font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent)}
+
+/* Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:all .3s ease}
+.nav.scrolled{background:rgba(26,21,16,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.nav-brand{font-family:var(--serif);font-size:20px;font-weight:500;font-style:italic;color:var(--accent)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-family:var(--sans);font-size:13px;font-weight:500;color:var(--text);opacity:0.6;transition:opacity .3s;letter-spacing:0.02em}
+.nav-links a:hover{opacity:1;color:var(--white)}
+.nav-cta{padding:10px 24px;background:var(--accent);color:var(--bg);font-size:13px;font-weight:600;border-radius:var(--radius-btn);transition:all .3s;opacity:1!important}
+.nav-cta:hover{background:var(--accent-hover)}
+.nav-toggle{display:none;width:44px;height:44px;border-radius:var(--radius-btn);border:1px solid var(--border);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.nav-toggle span{width:16px;height:1.5px;background:var(--white);border-radius:1px}
+@media(max-width:768px){.nav-links{display:none}.nav-toggle{display:flex}}
+.mobile-menu{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:28px;opacity:0;visibility:hidden;transition:all .4s}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{font-family:var(--serif);font-size:clamp(28px,5vw,42px);font-weight:400;font-style:italic}
+.mob-close{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:var(--radius-btn);border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.mob-close svg{width:16px;height:16px;stroke:var(--white);stroke-width:2;fill:none}
+
+/* Hero — Fullscreen image with overlay text at bottom */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;padding-bottom:clamp(60px,8vw,120px);overflow:hidden}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(45%)}
+.hero-content{position:relative;z-index:2;width:100%}
+.hero-label{margin-bottom:20px}
+.hero-title{margin-bottom:24px;color:var(--white);max-width:800px}
+.hero-desc{margin-bottom:40px;max-width:480px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px}
+.hero-stats{display:flex;gap:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.1)}
+.hero-stat-val{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:400;font-style:italic;letter-spacing:-0.02em;line-height:1;color:var(--white)}
+.hero-stat-label{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:8px}
+@media(max-width:768px){.hero-stats{flex-direction:column;gap:24px}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;font-family:var(--sans);font-size:13px;font-weight:600;border-radius:var(--radius-btn);transition:all .3s var(--ease-out)}
+.btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,125,63,0.2)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Section headers */
+.sec-header{margin-bottom:clamp(48px,6vw,80px)}
+.sec-header-center{text-align:center;max-width:640px;margin-left:auto;margin-right:auto;margin-bottom:clamp(48px,6vw,80px)}
+
+/* Services — Elegant list instead of grid */
+.svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.svc-card{background:var(--bg-card);padding:clamp(32px,4vw,56px);transition:background .4s var(--ease)}
+.svc-card:hover{background:var(--bg-alt)}
+.svc-num{font-family:var(--serif);font-size:clamp(32px,4vw,56px);font-weight:300;font-style:italic;color:var(--border);line-height:1;margin-bottom:24px}
+.svc-card h3{font-family:var(--serif);font-size:20px;font-weight:500;font-style:italic;margin-bottom:12px;color:var(--white)}
+.svc-card p{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:16px}
+.svc-price{font-size:13px;font-weight:600;color:var(--accent)}
+@media(max-width:768px){.svc-grid{grid-template-columns:1fr}}
+
+/* Gallery — Food photography, moody */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.2vw,16px)}
+.gallery-item{position:relative;border-radius:var(--radius);overflow:hidden}
+.gallery-item img{width:100%;height:100%;object-fit:cover;filter:brightness(75%) contrast(1.05) saturate(1.1);transition:transform .8s var(--ease),filter .4s}
+.gallery-item:hover img{transform:scale(1.04);filter:brightness(85%) contrast(1.05)}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gallery-item:nth-child(1) img{aspect-ratio:4/3}
+.gallery-item:nth-child(n+2) img{aspect-ratio:1/1}
+.gallery-caption{position:absolute;bottom:12px;left:12px;padding:5px 14px;background:rgba(26,21,16,0.7);backdrop-filter:blur(8px);color:rgba(255,255,255,0.8);font-family:var(--serif);font-size:13px;font-style:italic;border-radius:4px}
+@media(max-width:768px){.gallery{grid-template-columns:1fr 1fr}.gallery-item:nth-child(1){grid-column:span 2}}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,6vw,96px);align-items:center}
+.about-img{border-radius:var(--radius);overflow:hidden}
+.about-img img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:brightness(80%) saturate(1.1)}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:40px}
+.about-stat{background:var(--bg-card);padding:24px 20px;text-align:center}
+.about-stat b{display:block;font-family:var(--serif);font-size:20px;font-weight:400;font-style:italic;color:var(--white);margin-bottom:4px}
+.about-stat span{font-size:13px;color:var(--text-muted);letter-spacing:0.04em;text-transform:uppercase}
+@media(max-width:1024px){.about-grid{grid-template-columns:1fr}}
+
+/* Reviews */
+.review-card{max-width:480px;margin:0 auto;text-align:center;padding:56px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius)}
+.review-stars{display:flex;justify-content:center;gap:4px;margin-bottom:20px}
+.review-stars svg{width:20px;height:20px;fill:var(--accent)}
+.review-score{font-family:var(--serif);font-size:clamp(48px,6vw,72px);font-weight:300;font-style:italic;letter-spacing:-0.03em;line-height:1;color:var(--white)}
+.review-text{font-size:14px;color:var(--text-muted);margin-top:8px}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,3vw,48px);align-items:start}
+.contact-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(32px,4vw,56px)}
+.contact-card h3{font-family:var(--serif);font-size:22px;font-weight:500;font-style:italic;margin-bottom:28px;color:var(--white)}
+.contact-btn{display:flex;align-items:center;gap:12px;width:100%;padding:14px 20px;border-radius:var(--radius-btn);font-size:14px;font-weight:600;margin-bottom:12px;transition:all .3s}
+.contact-btn svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none;flex-shrink:0}
+.contact-btn-primary{background:var(--accent);color:var(--bg)}
+.contact-btn-primary:hover{background:var(--accent-hover)}
+.contact-btn-wa{background:#25D366;color:#fff}
+.contact-btn-wa:hover{background:#1DA851}
+.contact-btn-mail{background:var(--bg-alt);color:var(--white);border:1px solid var(--border)}
+.contact-btn-mail:hover{border-color:var(--accent)}
+.ci-label{font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-faint);margin-bottom:4px;margin-top:20px}
+.ci-label:first-child{margin-top:0}
+.ci-val{font-size:14px;font-weight:500;color:var(--text)}
+.map-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);height:100%;min-height:440px}
+.map-wrap iframe{width:100%;height:100%;border:0;filter:invert(0.9) hue-rotate(180deg) brightness(0.8) contrast(1.2)}
+@media(max-width:1024px){.contact-grid{grid-template-columns:1fr}}
+
+/* CTA */
+.cta{text-align:center}
+
+/* Footer */
+footer{padding:clamp(48px,6vw,96px) 0 32px;border-top:1px solid var(--border)}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(24px,3vw,48px);margin-bottom:clamp(48px,6vw,80px)}
+.ft-brand{font-family:var(--serif);font-size:18px;font-weight:500;font-style:italic;margin-bottom:12px;color:var(--accent)}
+.ft-col h4{font-family:var(--sans);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:16px}
+.ft-col a{display:block;font-size:14px;color:var(--text-faint);line-height:2.2;transition:color .3s}
+.ft-col a:hover{color:var(--accent)}
+.ft-col p{font-size:14px;color:var(--text-faint);line-height:1.7}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);font-size:13px;color:var(--text-faint)}
+.ft-social{display:flex;gap:8px}
+.ft-social a{width:32px;height:32px;border-radius:var(--radius-btn);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.ft-social a:hover{border-color:var(--accent)}
+.ft-social a svg{width:14px;height:14px;stroke:var(--text-muted);stroke-width:2;fill:none}
+@media(max-width:768px){.ft-grid{grid-template-columns:1fr 1fr}}
+
+/* Sticky + Cookie */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:90;padding:12px 16px;background:rgba(26,21,16,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);transform:translateY(100%);transition:transform .4s var(--ease-out)}
+.sticky-cta.show{transform:translateY(0)}
+.sticky-cta a{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:var(--accent);color:var(--bg);font-size:14px;font-weight:600;border-radius:var(--radius-btn)}
+@media(max-width:768px){.sticky-cta{display:block}}
+.cookie-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;padding:16px 24px;background:var(--bg-card);border-top:1px solid var(--border);color:var(--text);font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:16px;transform:translateY(100%);transition:transform .5s var(--ease-out)}
+.cookie-bar.show{transform:translateY(0)}
+.cookie-btn{padding:8px 20px;background:var(--accent);color:var(--bg);border:none;border-radius:var(--radius-btn);font-size:13px;font-weight:600;cursor:pointer}
+
+/* Reveal */
+
+@media(prefers-reduced-motion:reduce){}
+
+.svc-card:hover,.sv:hover,.area-card:hover{transform:translateY(-6px) rotateX(2deg);transition:transform 0.4s cubic-bezier(0.33,1,0.68,1),box-shadow 0.4s}
+
+/* Image reveal mask effect */
+.gallery-item{clip-path:inset(0 0 0 0);transition:clip-path 0.8s cubic-bezier(0.33,1,0.68,1)}
+
+</style>
+
+<!-- GSAP CDN -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+    /* SYSTEMS v4 — Unique Color Override */
+    :root {
+      --accent: #DC2626 !important;
+      --accent-hover: #B91C1C !important;
+    }
+    /* Fix SVG icon sizing globally */
+    .cb svg, .contact-btn svg, .btn svg { width: 20px !important; height: 20px !important; flex-shrink: 0; }
+    .nav-cta svg { width: 16px !important; height: 16px !important; }
+    .ft-social svg { width: 14px !important; height: 14px !important; }
+    .review-stars svg { width: 20px !important; height: 20px !important; }
+    </style>
+    </head>
+<body>
+
+
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="nav-brand">Zur Pleißenburg / Leipzig</a>
+    <div class="nav-links">
+      <a href="#speisekarte">Speisekarte</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#restaurant">Restaurant</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="tel:03419602653" class="nav-cta">Tisch reservieren</a>
+    </div>
+    <button class="nav-toggle" onclick="document.getElementById('mob').classList.add('open')"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mob">
+  <button class="mob-close" onclick="document.getElementById('mob').classList.remove('open')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  <a href="#speisekarte" onclick="document.getElementById('mob').classList.remove('open')">Speisekarte</a>
+  <a href="#galerie" onclick="document.getElementById('mob').classList.remove('open')">Galerie</a>
+  <a href="#restaurant" onclick="document.getElementById('mob').classList.remove('open')">Restaurant</a>
+  <a href="#kontakt" onclick="document.getElementById('mob').classList.remove('open')">Kontakt</a>
+  <a href="tel:03419602653" class="btn btn-primary" style="margin-top:16px">Tisch reservieren</a>
+</div>
+
+<section class="hero">
+
+  <div style="position:absolute;inset:50px;border:1px solid var(--accent,#C47D3F);border-radius:50%;animation:spin3d 25s linear infinite;opacity:.5"></div>
+  <div style="position:absolute;top:50%;left:50%;width:4px;height:120px;background:linear-gradient(var(--accent,#C47D3F),transparent);transform:translate(-50%,-50%) rotate(30deg);animation:float3d 5s ease-in-out infinite;animation-delay:-2s;border-radius:2px;opacity:.6"></div>
+  <div style="position:absolute;top:50%;left:50%;width:4px;height:120px;background:linear-gradient(var(--accent,#C47D3F),transparent);transform:translate(-50%,-50%) rotate(-30deg);animation:float3d 5s ease-in-out infinite;animation-delay:-4s;border-radius:2px;opacity:.6"></div>
+</div>
+
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&h=1200&fit=crop&q=80" alt="Zur Pleißenburg / Leipzig" loading="lazy"></div>
+  <div class="container hero-content">
+    <p class="t-label hero-label">Leipzig</p>
+    <h1 class="t-hero hero-title">Genuss, der<br>in Erinnerung bleibt</h1>
+    <p class="t-body-lg hero-desc">Saisonale Karte, handverlesene Zutaten und ein Team, das Gastfreundschaft lebt. Reservieren Sie Ihren Tisch in Leipzig.</p>
+    <div class="hero-actions">
+      <a href="tel:03419602653" class="btn btn-primary"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>Tisch reservieren</a>
+      <a href="#speisekarte" class="btn btn-outline">Speisekarte</a>
+    </div>
+    <div class="hero-stats"><div class="hero-meta-item"><div class="hero-meta-val">4.4</div><div class="hero-meta-label">Google Rating</div></div><div class="hero-meta-item"><div class="hero-meta-val">1343+</div><div class="hero-meta-label">Bewertungen</div></div><div class="hero-meta-item"><div class="hero-meta-val">Mo–Fr</div><div class="hero-meta-label">Geöffnet</div></div></div>
+  </div>
+</section>
+
+<section id="speisekarte">
+  <div class="container">
+    <div class="sec-header">
+      <span class="t-label">Speisekarte</span>
+      <h2 class="t-section">Unsere<br><em style="font-style:italic;font-weight:300">Spezialitaeten</em></h2>
+    </div>
+    <div class="svc-grid"><div class="svc-card"><div class="svc-num">01</div><h3>À la carte</h3><p>Saisonale Karte mit regionalen Zutaten — täglich frisch zubereitet, nie aus der Tiefkühltruhe.</p><div class="svc-price">Speisekarte</div></div><div class="svc-card"><div class="svc-num">02</div><h3>Business Lunch</h3><p>Mittagstisch ab 12 Uhr — schnell serviert, ohne dass es sich nach Kantine anfühlt.</p><div class="svc-price">ab 12€</div></div><div class="svc-card"><div class="svc-num">03</div><h3>Private Events</h3><p>Geburtstag, Firmenfeier oder Hochzeit — eigener Bereich, eigenes Menü, volle Aufmerksamkeit.</p><div class="svc-price">auf Anfrage</div></div><div class="svc-card"><div class="svc-num">04</div><h3>Catering</h3><p>Unsere Küche bei Ihnen vor Ort — von der Vorspeise bis zum Dessert durchgeplant.</p><div class="svc-price">auf Anfrage</div></div></div>
+  </div>
+</section>
+
+<section id="galerie" style="background:var(--bg-alt)">
+  <div class="container">
+    <div class="sec-header-center">
+      <span class="t-label">Einblicke</span>
+      <h2 class="t-section">Kulinarische <em style="font-style:italic;font-weight:300">Momente</em></h2>
+    </div>
+    <div class="gallery"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&h=400&fit=crop&q=80" loading="lazy" alt="Kueche"><span class="gallery-caption">Kueche</span></div><div class="gallery-item"><img src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=600&h=400&fit=crop&q=80" loading="lazy" alt="Ambiente"><span class="gallery-caption">Ambiente</span></div><div class="gallery-item"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&h=400&fit=crop&q=80" loading="lazy" alt="Genuss"><span class="gallery-caption">Genuss</span></div></div>
+  </div>
+</section>
+
+<section id="restaurant">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img"><img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=800&h=600&fit=crop&q=80" alt="Zur Pleißenburg / Leipzig" loading="lazy"></div>
+      <div>
+        <span class="t-label" style="display:block;margin-bottom:16px">Ueber uns</span>
+        <h2 class="t-sub" style="margin-bottom:24px;color:var(--white)">Zur Pleißenburg / Leipzig</h2>
+        <div class="t-body"><p>Unsere Küche in Leipzig arbeitet mit dem, was die Saison hergibt. Keine Tiefkühlware, keine Kompromisse bei den Zutaten. Dazu ein Service, der aufmerksam ist, ohne aufdringlich zu sein.</p></div>
+        <div class="about-stats"><div class="about-stat"><b>4.4</b><span>Google Rating</span></div><div class="about-stat"><b>1343+</b><span>Bewertungen</span></div><div class="about-stat"><b>Leipzig</b><span>Standort</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-alt)">
+  <div class="container"><div class="sec-header-center"><span class="t-label">Bewertungen</span><h2 class="t-section">Was unsere Kunden sagen</h2></div><div class="review-card"><div class="review-stars"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="review-score">4.4</div><div class="review-text">auf Google · 1343 Bewertungen</div></div></div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <div class="sec-header-center">
+      <span class="t-label">Reservierung</span>
+      <h2 class="t-section">Wir freuen uns<br><em style="font-style:italic;font-weight:300">auf Sie</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Reservieren Sie Ihren Tisch</h3>
+        <a href="tel:03419602653" class="contact-btn contact-btn-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg> Anrufen: 0341 9602653</a><a href="https://wa.me/493419602653" class="contact-btn contact-btn-wa" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> WhatsApp</a><a href="mailto:kontakt@zurpleissenburg.de" class="contact-btn contact-btn-mail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> E-Mail senden</a>
+        <div style="margin-top:28px"><div class="ci-label">Adresse</div><div class="ci-val">Leipzig</div><div class="ci-label">Öffnungszeiten</div><div class="ci-val">[VERIFIZIEREN]</div></div>
+      </div>
+      <div class="map-wrap"><iframe src="https://www.google.com/maps?q=Zur+Pleißenburg+/+Leipzig+Leipzig&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Standort"></iframe></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Portal Section — what customers get after registration -->
+<section style="background:#0f1a2e;padding:80px 0;position:relative;overflow:hidden;">
+  <div class="c" style="max-width:1100px;margin:0 auto;padding:0 24px;">
+    <div style="text-align:center;margin-bottom:48px;">
+      <p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c9a96e;margin-bottom:12px;font-weight:600;">Ihr Kundenportal</p>
+      <h2 style="font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;color:#ffffff;margin-bottom:16px;line-height:1.2;">
+        Alles in einem <em style="font-style:italic;color:#c9a96e;">System</em>
+      </h2>
+      <p style="color:rgba(255,255,255,0.6);font-size:1rem;line-height:1.7;max-width:540px;margin:0 auto;">
+        Ihre Kunden registrieren sich einmalig und verwalten alles selbst — Termine, Nachrichten, Unterlagen. Sie sehen live was im Dashboard passiert.
+      </p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:48px;">
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+        <div style="font-size:24px;margin-bottom:12px;">📅</div>
+        <h4 style="color:#fff;font-weight:600;margin-bottom:8px;font-size:0.95rem;">Termine online buchen</h4>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.85rem;line-height:1.6;">24/7 — ohne Anruf, ohne Warteschleife</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+        <div style="font-size:24px;margin-bottom:12px;">💬</div>
+        <h4 style="color:#fff;font-weight:600;margin-bottom:8px;font-size:0.95rem;">Direkte Kommunikation</h4>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.85rem;line-height:1.6;">Nachrichten, Fotos, Rückmeldungen — alles an einem Ort</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+        <div style="font-size:24px;margin-bottom:12px;">📁</div>
+        <h4 style="color:#fff;font-weight:600;margin-bottom:8px;font-size:0.95rem;">Alles digital</h4>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.85rem;line-height:1.6;">Unterlagen, Rechnungen, Dokumente — jederzeit abrufbar</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+        <div style="font-size:24px;margin-bottom:12px;">🎁</div>
+        <h4 style="color:#fff;font-weight:600;margin-bottom:8px;font-size:0.95rem;">Treue belohnen</h4>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.85rem;line-height:1.6;">Exklusive Angebote für registrierte Stammkunden</p>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <a href="https://wa.me/4915126186817" target="_blank" style="display:inline-block;background:linear-gradient(135deg,#c9a96e,#a07840);color:#0a0a0a;font-weight:700;font-size:1rem;padding:16px 40px;border-radius:100px;text-decoration:none;">
+        Jetzt System kaufen
+      </a>
+      <p style="margin-top:12px;font-size:13px;color:rgba(255,255,255,0.35);">Schreiben Sie uns — wir antworten heute noch.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" style="background:var(--bg-alt)">
+  <div class="container" style="text-align:center">
+    <h2 class="t-section" style="color:var(--white);margin-bottom:16px">Ihr Tisch<br><em style="font-style:italic;font-weight:300;color:var(--accent)">wartet</em></h2>
+    <p class="t-body-lg" style="color:var(--text-muted);max-width:480px;margin:0 auto 40px">Reservieren Sie jetzt und erleben Sie kulinarische Momente.</p>
+    <a href="tel:03419602653" class="btn btn-primary">Jetzt reservieren: 0341 9602653</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-col"><div class="ft-brand">Zur Pleißenburg / Leipzig</div><p>Zur Pleißenburg / Leipzig — Ihr Restaurant in Leipzig.</p></div>
+      <div class="ft-col"><h4>Kueche</h4><a href="#speisekarte">Mittagstisch</a><a href="#speisekarte">A la Carte</a><a href="#speisekarte">Catering</a><a href="#speisekarte">Events</a></div>
+      <div class="ft-col"><h4>Kontakt</h4><a href="tel:03419602653">0341 9602653</a><a href="mailto:kontakt@zurpleissenburg.de">kontakt@zurpleissenburg.de</a><a>Leipzig</a></div>
+      <div class="ft-col"><h4>Rechtliches</h4><a href="#">Impressum</a><a href="#">Datenschutz</a></div>
+    </div>
+    <div class="ft-bottom"><span>&copy; 2026 Zur Pleißenburg / Leipzig</span><div class="ft-social"><a href="https://www.google.com/maps/search/Zur+Pleißenburg+/+Leipzig+Leipzig" target="_blank" title="Maps"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></a></div></div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="stickyCta"><a href="tel:03419602653">Jetzt Tisch reservieren</a></div>
+<div class="cookie-bar" id="cookieBar"><span>Diese Website nutzt Google Maps und Fonts.</span><button class="cookie-btn" onclick="document.getElementById('cookieBar').classList.remove('show');localStorage.setItem('cookies-ok','1')">OK</button></div>
+
+<script>
+if(!localStorage.getItem('cookies-ok')){setTimeout(()=>document.getElementById('cookieBar').classList.add('show'),1500)}
+const stickyObs=new IntersectionObserver(([e])=>{document.getElementById('stickyCta').classList.toggle('show',!e.isIntersecting)},{threshold:0});
+stickyObs.observe(document.querySelector('.hero'));
+addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>80),{passive:true});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll(')}));
+</script>
+
+<!-- Scroll Reveal -->
+
+
+<!-- GSAP ScrollTrigger -->
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray("section, .svc-card, .gallery-item, .review-card, .about-grid, .contact-card, .portal-grid, .service-card, .team-card").forEach(function(el) {
+  gsap.fromTo(el,
+    { opacity: 0, y: 30 },
+    { opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+      scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" }
+    }
+  );
+});
+</script>
+</body>
+</html>
